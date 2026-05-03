@@ -127,8 +127,8 @@ const WORD_SETS = {
 
 const CATEGORY_META = {
   classique: { label: "Classique", accent: "Bleu Nuit" },
-  nourriture: { label: "Nourriture", accent: "Epicé" },
-  fruits: { label: "Fruits", accent: "Vitaminé" },
+  nourriture: { label: "Nourriture", accent: "EpicÃ©" },
+  fruits: { label: "Fruits", accent: "VitaminÃ©" },
   animaux: { label: "Animaux", accent: "Sauvage" },
   cinema: { label: "Cinema", accent: "Projecteur" },
   sport: { label: "Sport", accent: "Energie" },
@@ -162,7 +162,6 @@ const state = {
     fontTheme: "fiesta",
     settingsOpen: false,
     creditsOpen: false,
-    announcementOpen: true,
     names: ["Lina", "Noah", "Maya", "Theo"],
   },
   game: null,
@@ -206,44 +205,6 @@ function render() {
 function renderHome() {
   app.innerHTML = `
     <section class="view">
-      ${
-        state.settings.announcementOpen
-          ? `
-            <div class="announcement-overlay">
-              <div class="panel stack announcement-panel">
-                <div class="settings-head">
-                  <div>
-                    <span class="eyebrow">Bienvenue</span>
-                    <h3>Undercover Custom</h3>
-                  </div>
-                  <button class="tiny-close" data-action="close-announcement">Fermer</button>
-                </div>
-                <p class="subtitle">Une version complete d'Undercover jouable directement dans le navigateur, inspiree de l'application mais personnalisee pour une meilleure ambiance de groupe.</p>
-                <div class="announcement-grid">
-                  <div class="announcement-item">
-                    <strong>Roles</strong>
-                    <span>Undercover, Mister White, civils et reveal secret joueur par joueur.</span>
-                  </div>
-                  <div class="announcement-item">
-                    <strong>Bibliotheque</strong>
-                    <span>Beaucoup de themes, mots proches, configuration rapide et prenoms personnalisables.</span>
-                  </div>
-                  <div class="announcement-item">
-                    <strong>Partie</strong>
-                    <span>Ordre de passage, chrono optionnel, vote propre, ecran final et roles reveles.</span>
-                  </div>
-                  <div class="announcement-item">
-                    <strong>Style</strong>
-                    <span>Fonds, polices, musique, animations, credits et interface premium.</span>
-                  </div>
-                </div>
-                <button class="primary-button" data-action="close-announcement">Entrer dans le jeu</button>
-              </div>
-            </div>
-          `
-          : ""
-      }
-
       <div class="hero hero-large">
         <span class="eyebrow">Party Game Premium</span>
         <h1 class="title">UNDERCOVER</h1>
@@ -257,6 +218,36 @@ function renderHome() {
           <button class="secondary-button" data-action="toggle-credits">Credits</button>
         </div>
         <p class="helper small">Choisissez les prenoms, le theme, qui peut commencer, et si vous voulez un chronometre de debat ou un mode libre.</p>
+      </div>
+
+      <div class="panel stack v2-panel">
+        <div>
+          <span class="eyebrow">Bientot</span>
+          <h3>Arrivee de la V2</h3>
+        </div>
+        <p class="subtitle">La prochaine mise a jour rendra le jeu encore plus complet, plus vivant et encore plus personnalise.</p>
+        <div class="v2-grid">
+          <div class="v2-item">
+            <strong>Partie solo contre IA</strong>
+            <span>Un mode pour jouer seul avec une vraie ambiance de deduction.</span>
+          </div>
+          <div class="v2-item">
+            <strong>Plus de themes</strong>
+            <span>Une bibliotheque enrichie pour varier encore plus les parties.</span>
+          </div>
+          <div class="v2-item">
+            <strong>Plus de musiques</strong>
+            <span>Davantage d'ambiances sonores pour adapter le jeu a votre style.</span>
+          </div>
+          <div class="v2-item">
+            <strong>Plus de personnalisations</strong>
+            <span>Encore plus d'options visuelles et de reglages dans tout le jeu.</span>
+          </div>
+          <div class="v2-item">
+            <strong>Corrections de bugs</strong>
+            <span>Une version plus propre, plus stable et plus agreable a utiliser.</span>
+          </div>
+        </div>
       </div>
 
       ${
@@ -507,7 +498,7 @@ function renderReveal() {
       <div class="hero">
         <span class="eyebrow">Distribution secrete</span>
         <h1 class="title title-medium">Joueur ${current.number}</h1>
-        <p class="subtitle">Joueur ${current.number} sur ${state.game.players.length} · passez le telephone au joueur suivant. Lui seul doit regarder la carte.</p>
+        <p class="subtitle">Joueur ${current.number} sur ${state.game.players.length} Â· passez le telephone au joueur suivant. Lui seul doit regarder la carte.</p>
       </div>
 
       <div class="reveal-card ${roleClass} ${state.revealVisible ? "revealed" : "concealed"}">
@@ -692,7 +683,7 @@ function renderFinal() {
               (player) => `
                 <div class="final-line">
                   <span>${escapeHtml(player.name)}</span>
-                  <span>${roleLabel(player.role)}${player.eliminated ? " · elimine" : " · survivant"}</span>
+                  <span>${roleLabel(player.role)}${player.eliminated ? " Â· elimine" : " Â· survivant"}</span>
                 </div>
               `
             )
@@ -923,7 +914,7 @@ function winnerCopy(winner) {
   if (winner === "white") {
     return {
       title: "Victoire Mister White",
-      message: "Mister White a survécu assez longtemps pour s'echapper du soupçon.",
+      message: "Mister White a survÃ©cu assez longtemps pour s'echapper du soupÃ§on.",
     };
   }
   return {
@@ -1041,10 +1032,6 @@ app.addEventListener("click", (event) => {
 
   if (action === "toggle-credits") {
     state.settings.creditsOpen = !state.settings.creditsOpen;
-  }
-
-  if (action === "close-announcement") {
-    state.settings.announcementOpen = false;
   }
 
   if (action === "set-background") {
